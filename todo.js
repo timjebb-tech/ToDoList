@@ -6,8 +6,8 @@ import {displayTodoList} from './domManipulation.js'
 //   fly: () => console.log("Flying into the sky!")
 // });
 
-const createTodo  = ({title, description, dueDate, priority, project='General', parentTask=null}) => {
-  const contents = { title, description, dueDate, priority, project, parentTask };
+const createTodo  = ({title, description, dueDate, priority, project='General', parentTask=null, subtasks = []}) => {
+  const contents = { title, description, dueDate, priority, project, parentTask, subtasks };
   console.log("createTodo(): contents =", contents);
   
   // Combine state and behaviours into a single new object
@@ -30,7 +30,7 @@ function doAddTodo(parentTask=null) {
     console.log(`taskData['due-date'] = ${taskData['due-date']} `);
     console.table(taskData);
 
-    const newTodo = createTodo({
+    const newTask = createTodo({
       title: taskData.title,
       description: taskData.description,
       dueDate: taskData['due-date'],
@@ -39,7 +39,11 @@ function doAddTodo(parentTask=null) {
       parentTask:parentTask
     });
 
-    todoList.add(newTodo);
+    if (parentTask) {
+      parentTask.subtasks.push(newTask);
+    }
+
+    todoList.add(newTask);
     console.table(todoList.getItems());
 
     displayTodoList();
