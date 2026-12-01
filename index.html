@@ -7,6 +7,7 @@
     <script type="module" src="index.js" defer></script>
     <link rel="stylesheet" href="buttons.css">
     <link rel="stylesheet" href="card.css">
+    <link rel="stylesheet" href="projectList.css">
     <link rel="stylesheet" href="select.css">
 </head>
 <body>
@@ -17,12 +18,10 @@
     <button class="btn btn-gradient" id="add-project">Add Project</button>
     <br>
     <br>
+
     <div class="select-wrapper">
-        <label class="select-label" for="project-selector">Select Project</label>
-        <div class="custom-select">
-        <select id="project-selector"> </select>
-        </select>
-        </div>
+        <span class="select-label">Select Project</span>
+        <div class="project-list" id="project-selector"></div>
     </div>
 
     <div id="todoList"></div>

@@ -1,10 +1,9 @@
-export {createTodo, doAddTodo, doAddProject}
-import {todoList, projects, updateProjectSelector, currentActiveTask} from './index.js';
+export {createTodo, doAddTodo}
+import {projects} from './project.js';
+import {todoList } from './index.js';
 import {displayTodoList} from './domManipulation.js'
 
-// const canFly = () => ({
-//   fly: () => console.log("Flying into the sky!")
-// });
+
 
 const createTodo  = ({title, description, dueDate, priority, project='General', parentTask=null, subtasks = []}) => {
   const contents = { title, description, dueDate, priority, project, parentTask, subtasks };
@@ -81,32 +80,5 @@ function openTodoModal(onConfirmCallback) {
   }, { once: true });
 }
 
-function openProjectsModal(onConfirmCallback) {
-    const dialog = document.getElementById('projectsDialog');
-    const form = document.getElementById('projectsForm');
-    form.reset();
-    dialog.showModal();
 
-    // Listen once for the modal closing
-    dialog.addEventListener('close', () => {
-        if (dialog.returnValue === 'confirm') {
-            const projectData = Object.fromEntries(new FormData(form).entries());
-            onConfirmCallback(projectData);
-        }
-    }, { once: true });
-}
-
-function doAddProject() {
-    openProjectsModal((projectData) => {
-    // This block runs after the user submits the modal
-    if (!projects.includes(projectData.projectName))    {
-        console.log(`Adding ${projectData.projectName} to list of projects`);
-        projects.push(projectData.projectName);
-        updateProjectSelector();
-    }
-    else  { 
-        alert(`Project ${projectData.projectName} already exists`)
-    }
-  });
-}
 
