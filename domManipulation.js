@@ -4,25 +4,26 @@ import {doAddTodo} from './todo.js';
 
 import {todoList, currentActiveTask, setCurrentActiveTask} from './index.js';
 
+import { currentProject } from './project.js';
+
 const container = document.getElementById('todoList');
 
 function displayTodoList() {
     clearTodoListDisplay();
-    const currentProjectSelector = document.getElementById('project-selector');
-    const currentProject = currentProjectSelector.value;
     console.log(`displayTodoList() : currentProject = ${currentProject}`);
     const items = todoList.getItems();
     console.log(`Displaying ${items.length} items`);
     for (const task of items) {
         console.log(`displayTodoList() : task.project = ${task.project}`);
         console.log(`currentProject = ${currentProject}`);
-        if ((task.project == currentProject) || (currentProject == "all")) {
+        if ((task.project == currentProject) || (currentProject.toLowerCase() == "all")) {
             displayTodo(task);
         }
     }
 }
 
 function displayTodo(task) {
+  console.log("In displayTodo");
     const card = createTaskCard(task)
 
     container.appendChild(card);

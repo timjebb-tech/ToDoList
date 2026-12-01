@@ -1,7 +1,9 @@
 import {displayTodoList} from './domManipulation.js'
-export {projects, addProjectToList}
+export {projects, addProjectToList, currentProject}
 
 let projects = ["All", "General"];
+
+let currentProject = "General";
 
 const addProjectBtn = document.getElementById('add-project');
 
@@ -80,10 +82,10 @@ projectList.addEventListener("click", (e) => {
   clickedItem.classList.add("selected");
 
   // 2. Get the selected project ID/value (replaces select.value)
-  const selectedProjectId = clickedItem.dataset.value;
-  console.log("Selected project:", selectedProjectId);
+  currentProject = clickedItem.dataset.value;
+  console.log("Selected project:", currentProject);
   
-  // Call whatever function you previously ran on select 'change' here
+  displayTodoList();
 });
 
 
