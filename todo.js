@@ -60,8 +60,8 @@ function openTodoModal(onConfirmCallback) {
 
     projects.forEach((project) => {
         const option = document.createElement('option');
-        option.value = project.toLowerCase();
-        if (option.value != "all") {
+        option.value = project;
+        if (option.value != "All") {
           option.textContent = project;
           dropdown.append(option);
         }

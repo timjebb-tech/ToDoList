@@ -16,7 +16,7 @@ function displayTodoList() {
     for (const task of items) {
         console.log(`displayTodoList() : task.project = ${task.project}`);
         console.log(`currentProject = ${currentProject}`);
-        if ((task.project == currentProject) || (currentProject.toLowerCase() == "all")) {
+        if ((task.project == currentProject) || (currentProject == "All")) {
             displayTodo(task);
         }
     }
@@ -52,7 +52,7 @@ function createTaskCard(task) {
   projectBadge.textContent = task.project;
 
   const priorityBadge = document.createElement('span');
-  const priorityLevel = task.priority.toLowerCase(); // 'high', 'medium', or 'low'
+  const priorityLevel = task.priority;
   priorityBadge.className = `task-card__priority task-card__priority--${priorityLevel}`;
   priorityBadge.textContent = task.priority;
 
@@ -94,7 +94,7 @@ function openExpandedCard(task) {
 
   const priorityEl = document.getElementById('modal-priority');
   priorityEl.textContent = task.priority;
-  priorityEl.className = `task-card__priority task-card__priority--${task.priority.toLowerCase()}`;
+  priorityEl.className = `task-card__priority task-card__priority--${task.priority}`;
   renderSubtasks(task);
 
   modal.showModal(); // Opens native modal with Escape-key support
