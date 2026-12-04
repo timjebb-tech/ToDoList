@@ -141,7 +141,7 @@ const deleteTaskBtn = document.getElementById("modal-delete-task-btn");
 
 addSubtaskBtn.addEventListener('click', () => doAddTask(currentActiveTask));
 completeTaskBtn.addEventListener('click', () => doCompleteTask(currentActiveTask));
-editTaskBtn.addEventListener('click', () => doAddTask(doEditTask));
-deleteTaskBtn.addEventListener('click', () => doAddTask(doDdeleteTask));
+editTaskBtn.addEventListener('click', () => doEditTask(currentActiveTask));
+deleteTaskBtn.addEventListener('click', () => doDdeleteTask(currentActiveTask));
 
 
