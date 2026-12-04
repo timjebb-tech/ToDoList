@@ -1,6 +1,6 @@
 export {displayTodoList}
 
-import {doAddTodo} from './todo.js';
+import {doAddTask, doCompleteTask, doEditTask, doDdeleteTask} from './task.js';
 
 import {todoList, currentActiveTask, setCurrentActiveTask} from './index.js';
 
@@ -36,7 +36,7 @@ function clearTodoListDisplay() {
 const modal = document.getElementById('task-modal');
 const closeBtn = document.getElementById('modal-close');
 
-const addSubtaskBtn = document.getElementById('modal-add-subtask--btn');
+
 
 function createTaskCard(task) {
   // Main card container
@@ -129,4 +129,19 @@ modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();
   });
 
-addSubtaskBtn.addEventListener('click', () => doAddTodo(currentActiveTask));
+const addSubtaskBtn = document.getElementById('modal-add-subtask-btn');
+
+const completeTaskBtn = document.getElementById('modal-complete-btn');
+
+const editTaskBtn = document.getElementById("modal-edit-btn");
+
+const deleteTaskBtn = document.getElementById("modal-delete-task-btn");
+
+
+
+addSubtaskBtn.addEventListener('click', () => doAddTask(currentActiveTask));
+completeTaskBtn.addEventListener('click', () => doCompleteTask(currentActiveTask));
+editTaskBtn.addEventListener('click', () => doAddTask(doEditTask));
+deleteTaskBtn.addEventListener('click', () => doAddTask(doDdeleteTask));
+
+

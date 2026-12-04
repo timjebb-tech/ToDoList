@@ -1,4 +1,4 @@
-import {doAddTodo} from './todo.js';
+import {doAddTodo} from './task.js';
 import {createTodoList} from './todoList.js';
 export {todoList}
 

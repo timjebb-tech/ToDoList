@@ -1,4 +1,4 @@
-export {createTodo, doAddTodo}
+export {createTodo, doAddTask, doCompleteTask, doEditTask, doDdeleteTask}
 import {projects} from './project.js';
 import {todoList } from './index.js';
 import {displayTodoList} from './domManipulation.js'
@@ -21,7 +21,7 @@ const createTodo  = ({title, description, dueDate, priority, project='General', 
 
 
 // 2. Your calling function passes a callback to receive the data
-function doAddTodo(parentTask=null) {
+function doAddTask(parentTask=null) {
   
     openTodoModal((taskData) => {
     // This block runs after the user submits the modal
