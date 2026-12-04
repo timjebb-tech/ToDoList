@@ -1,4 +1,4 @@
-export {displayTodoList}
+export {displayTodoList, closeModal}
 
 import {doAddTask, doCompleteTask, doEditTask, doDdeleteTask} from './task.js';
 
@@ -123,7 +123,11 @@ function renderSubtasks(task) {
 }
 
 // Close via button or clicking outside the card
-closeBtn.addEventListener('click', () => modal.close());
+closeBtn.addEventListener('click', () => closeModal());
+
+function closeModal() {
+  modal.close();
+}
 
 modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();

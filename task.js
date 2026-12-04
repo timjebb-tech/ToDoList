@@ -1,7 +1,7 @@
 export {createTodo, doAddTask, doCompleteTask, doEditTask, doDdeleteTask}
 import {projects} from './project.js';
-import {todoList } from './index.js';
-import {displayTodoList} from './domManipulation.js'
+import {currentActiveTask, todoList } from './index.js';
+import {displayTodoList, closeModal} from './domManipulation.js'
 
 
 
@@ -52,7 +52,16 @@ function doAddTask(parentTask=null) {
 
 function doCompleteTask() { console.log("doCompleteTask() not yet implemented")}
 function doEditTask() { console.log("doEditTask() not yet implemented")}
-function doDdeleteTask() { console.log("doDdeleteTask() not yet implemented")}
+function doDdeleteTask() { 
+  
+  const isConfirmed = window.confirm(`Are you sure you want to delete ${currentActiveTask.title}?`);
+
+  if (isConfirmed) {
+    todoList.remove(currentActiveTask);
+    closeModal();
+    displayTodoList();
+  }
+}
 
 // 1. Opens the modal and triggers your callback when the user clicks Save
 function openTodoModal(onConfirmCallback) {

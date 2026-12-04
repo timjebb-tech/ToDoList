@@ -26,7 +26,10 @@ const canManageItems = (state) => ({
   getItems() {
     // Returns a shallow copy so outside code can't accidentally mutate state.items
     return [...state.items];
-  }
+  },
+    remove: (taskToDelete) => {
+      state.items = state.items.filter(task => task.name !== taskToDelete.name);
+  },
 });
 
 
