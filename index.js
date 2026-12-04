@@ -1,4 +1,4 @@
-import {doAddTodo} from './task.js';
+import {doAddTask} from './task.js';
 import {createTodoList} from './todoList.js';
 export {todoList}
 
@@ -23,5 +23,5 @@ const addTodoBtn = document.getElementById('add-todo');
 
 addTodoBtn.addEventListener('click', () => {
 
-    doAddTodo();
+    doAddTask();
 });

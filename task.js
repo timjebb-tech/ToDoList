@@ -50,6 +50,10 @@ function doAddTask(parentTask=null) {
 
 }
 
+function doCompleteTask() { console.log("doCompleteTask() not yet implemented")}
+function doEditTask() { console.log("doEditTask() not yet implemented")}
+function doDdeleteTask() { console.log("doDdeleteTask() not yet implemented")}
+
 // 1. Opens the modal and triggers your callback when the user clicks Save
 function openTodoModal(onConfirmCallback) {
     const dialog = document.getElementById('taskDialog');
