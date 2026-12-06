@@ -5,14 +5,15 @@ import {displayTodoList, closeModal} from './domManipulation.js'
 
 
 
-const createTodo  = ({title, description, dueDate, priority, project='General', parentTask=null, subtasks = []}) => {
-  const contents = { title, description, dueDate, priority, project, parentTask, subtasks };
+const createTodo  = ({title, description, dueDate, priority, completed=false, project='General', parentTask=null, subtasks = []}) => {
+  const contents = { title, description, dueDate, priority, completed, project, parentTask, subtasks };
   console.log("createTodo(): contents =", contents);
   
-  // Combine state and behaviours into a single new object
+  // Combine contents and behaviours into a single new object
   return Object.assign(
     {},
     contents,
+    canManageItems(contents),
   );
 
     
@@ -50,7 +51,20 @@ function doAddTask(parentTask=null) {
 
 }
 
-function doCompleteTask() { console.log("doCompleteTask() not yet implemented")}
+// Collection Behaviors
+const canManageItems = (state) => ({
+  complete: () => {
+    console.log(`complete(): state.completed = ${state.completed}`);
+    state.completed = true;
+    console.log(`complete(): state.completed = ${state.completed}`);
+  },
+
+});
+
+function doCompleteTask() { 
+  currentActiveTask.complete();
+
+}
 function doEditTask() { console.log("doEditTask() not yet implemented")}
 function doDdeleteTask() { 
   
