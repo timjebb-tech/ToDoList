@@ -36,7 +36,7 @@ function clearTodoListDisplay() {
     container.replaceChildren();
 }
 
-const modal = document.getElementById('extended-task-modal');
+const extendedModal = document.getElementById('extended-task-modal');
 const closeBtn = document.getElementById('extended-task-modal__close');
 
 
@@ -106,13 +106,14 @@ function openExpandedCard(task) {
   document.getElementById('modal-title').textContent = task.title;
   document.getElementById('modal-description').textContent = task.description;
   document.getElementById('modal-due-date').textContent = task.dueDate;
+  document.getElementById("modal-completed").textContent=task.completed ? "yes" : "no";
 
   const priorityEl = document.getElementById('modal-priority');
   priorityEl.textContent = task.priority;
   priorityEl.className = `task-card__priority task-card__priority--${task.priority}`;
   renderSubtasks(task);
 
-  modal.showModal(); // Opens native modal with Escape-key support
+  extendedModal.showModal(); // Opens native modal with Escape-key support
   setCurrentActiveTask(task);
 }
 
@@ -141,12 +142,12 @@ function renderSubtasks(task) {
 closeBtn.addEventListener('click', () => closeExtendedTaskModal());
 
 function closeExtendedTaskModal() {
-  modal.close();
+  extendedModal.close();
   displayTodoList();
 }
 
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) modal.close();
+extendedModal.addEventListener('click', (e) => {
+  if (e.target === extendedModal) extendedModal.close();
   });
 
 const addSubtaskBtn = document.getElementById('modal-add-subtask-btn');
@@ -160,7 +161,10 @@ const deleteTaskBtn = document.getElementById("modal-delete-task-btn");
 
 
 addSubtaskBtn.addEventListener('click', () => doAddTask(currentActiveTask));
-completeTaskBtn.addEventListener('click', () => doCompleteTask(currentActiveTask));
+completeTaskBtn.addEventListener('click', () => { 
+  doCompleteTask(currentActiveTask);
+  document.getElementById("modal-completed").textContent=currentActiveTask.completed ? "yes" : "no";
+});
 editTaskBtn.addEventListener('click', () => doEditTask(currentActiveTask));
 deleteTaskBtn.addEventListener('click', () => doDdeleteTask(currentActiveTask));
 
