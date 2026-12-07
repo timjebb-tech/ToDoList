@@ -111,7 +111,7 @@
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 /* Dialog Shell */
-.task-modal {
+.extended-task-modal {
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 0;
@@ -139,13 +139,13 @@
   }
 }
 
-.task-modal::backdrop {
+.extended-task-modal::backdrop {
   background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(5px);
 }
 
 /* Flex Layout Container */
-.task-modal__wrapper {
+.extended-task-modal__wrapper {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -153,7 +153,7 @@
 }
 
 /* 1. Tinted Top Bar */
-.task-modal__header {
+.extended-task-modal__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -162,13 +162,13 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
-.task-modal__meta {
+.extended-task-modal__meta {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.task-modal__close {
+.extended-task-modal__close {
   display: grid;
   place-items: center;
   width: 36px;
@@ -181,13 +181,13 @@
   transition: all 0.15s ease;
 }
 
-.task-modal__close:hover {
+.extended-task-modal__close:hover {
   background: #e2e8f0;
   color: #0f172a;
 }
 
 /* 2. Airy Scrollable Content Area */
-.task-modal__body {
+.extended-task-modal__body {
   padding: 32px;
   overflow-y: auto;
   flex: 1;
@@ -196,7 +196,7 @@
   gap: 16px;
 }
 
-.task-modal__title {
+.extended-task-modal__title {
   margin: 0;
   font-size: 1.625rem; /* Larger, authoritative heading */
   font-weight: 700;
@@ -205,7 +205,7 @@
   letter-spacing: -0.015em;
 }
 
-.task-modal__description {
+.extended-task-modal__description {
   margin: 0;
   font-size: 1rem;
   line-height: 1.75; /* Generous line spacing for comfortable reading */
@@ -214,7 +214,7 @@
 }
 
 /* 3. Structured Footer */
-.task-modal__footer {
+.extended-task-modal__footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -224,13 +224,13 @@
   gap: 16px;
 }
 
-.task-modal__due {
+.extended-task-modal__due {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.task-modal__due-label {
+.extended-task-modal__due-label {
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -238,13 +238,13 @@
   color: #94a3b8;
 }
 
-.task-modal__due-value {
+.extended-task-modal__due-value {
   font-size: 0.9375rem;
   font-weight: 600;
   color: #334155;
 }
 
-.task-modal__footer-actions {
+.extended-task-modal__footer-actions {
   display: flex;
   gap: 12px;
 }

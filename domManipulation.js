@@ -1,4 +1,4 @@
-export {displayTodoList, closeModal}
+export {displayTodoList, closeExtendedTaskModal}
 
 import {doAddTask, doCompleteTask, doEditTask, doDdeleteTask} from './task.js';
 
@@ -9,6 +9,7 @@ import { currentProject } from './project.js';
 const container = document.getElementById('todoList');
 
 function displayTodoList() {
+  console.log("In displayTodoList()");
     clearTodoListDisplay();
     console.log(`displayTodoList() : currentProject = ${currentProject}`);
     const items = todoList.getItems();
@@ -33,8 +34,8 @@ function clearTodoListDisplay() {
     container.replaceChildren();
 }
 
-const modal = document.getElementById('task-modal');
-const closeBtn = document.getElementById('modal-close');
+const modal = document.getElementById('extended-task-modal');
+const closeBtn = document.getElementById('extended-task-modal__close');
 
 
 
@@ -47,16 +48,28 @@ function createTaskCard(task) {
   const header = document.createElement('div');
   header.className = 'task-card__header';
 
+  const projectLabel = document.createElement('p');
+  projectLabel.textContent = "Project";
   const projectBadge = document.createElement('span');
   projectBadge.className = 'task-card__project';
   projectBadge.textContent = task.project;
-
+ 
+  const priorityLabel = document.createElement('p');
+  priorityLabel.textContent = "Priority";
   const priorityBadge = document.createElement('span');
-  const priorityLevel = task.priority;
-  priorityBadge.className = `task-card__priority task-card__priority--${priorityLevel}`;
+  priorityBadge.className = 'task-card__priority';
   priorityBadge.textContent = task.priority;
 
-  header.append(projectBadge, priorityBadge);
+  const completedLabel = document.createElement('p');
+  completedLabel.textContent = "Completed?";
+  const completedBadge = document.createElement('span');
+  completedBadge.className = 'task-card__completed';
+  completedBadge.textContent = task.completed ? "Yes" : "No";
+  console.log(`task.completed = ${task.completed}`);
+
+  
+
+  header.append(projectLabel, projectBadge, priorityLabel, priorityBadge, completedLabel, completedBadge);
 
   // Body
   const cardTitle = document.createElement('h3');
@@ -123,10 +136,11 @@ function renderSubtasks(task) {
 }
 
 // Close via button or clicking outside the card
-closeBtn.addEventListener('click', () => closeModal());
+closeBtn.addEventListener('click', () => closeExtendedTaskModal());
 
-function closeModal() {
+function closeExtendedTaskModal() {
   modal.close();
+  displayTodoList();
 }
 
 modal.addEventListener('click', (e) => {

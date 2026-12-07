@@ -1,36 +1,41 @@
-export {createTodo, doAddTask, doCompleteTask, doEditTask, doDdeleteTask}
+export {createTask as createTodo, doAddTask, doCompleteTask, doEditTask, doDdeleteTask}
 import {projects} from './project.js';
 import {currentActiveTask, todoList } from './index.js';
-import {displayTodoList, closeModal} from './domManipulation.js'
+import {displayTodoList, closeExtendedTaskModal} from './domManipulation.js'
 
 
 
-const createTodo  = ({title, description, dueDate, priority, completed=false, project='General', parentTask=null, subtasks = []}) => {
+const createTask  = ({title, description, dueDate, priority, completed=false, project='General', parentTask=null, subtasks = []}) => {
   const contents = { title, description, dueDate, priority, completed, project, parentTask, subtasks };
   console.log("createTodo(): contents =", contents);
   
   // Combine contents and behaviours into a single new object
   return Object.assign(
-    {},
     contents,
     canManageItems(contents),
-  );
-
-    
+  );    
 }
 
+// Collection Behaviors
+const canManageItems = (contents) => ({
+  complete: () => {
+    console.log(`complete(): contents.completed = ${contents.completed}`);
+    contents.completed = true;
+    console.log(`complete(): contents.completed = ${contents.completed}`);
+  },
 
+});
 
 // 2. Your calling function passes a callback to receive the data
 function doAddTask(parentTask=null) {
   
-    openTodoModal((taskData) => {
+    createTaskModal((taskData) => {
     // This block runs after the user submits the modal
 
     console.log(`taskData['due-date'] = ${taskData['due-date']} `);
     console.table(taskData);
 
-    const newTask = createTodo({
+    const newTask = createTask({
       title: taskData.title,
       description: taskData.description,
       dueDate: taskData['due-date'],
@@ -51,20 +56,17 @@ function doAddTask(parentTask=null) {
 
 }
 
-// Collection Behaviors
-const canManageItems = (state) => ({
-  complete: () => {
-    console.log(`complete(): state.completed = ${state.completed}`);
-    state.completed = true;
-    console.log(`complete(): state.completed = ${state.completed}`);
-  },
 
-});
 
 function doCompleteTask() { 
   currentActiveTask.complete();
-
+  console.log(`current task ${currentActiveTask.title} is completed? ${currentActiveTask.completed}`);
+  const items = todoList.getItems();
+  for (const task of items) {
+    console.log(`task ${task.title} is completed? ${task.completed}`);
+  }
 }
+
 function doEditTask() { console.log("doEditTask() not yet implemented")}
 function doDdeleteTask() { 
   
@@ -72,14 +74,13 @@ function doDdeleteTask() {
 
   if (isConfirmed) {
     todoList.remove(currentActiveTask);
-    closeModal();
+    closeExtendedTaskModal();
     displayTodoList();
   }
 }
 
-// 1. Opens the modal and triggers your callback when the user clicks Save
-function openTodoModal(onConfirmCallback) {
-    const dialog = document.getElementById('taskDialog');
+function createTaskModal(createTaskCallback) {
+    const dialog = document.getElementById('taskCreateDialog');
     const form = document.getElementById('taskForm');
 
     const dropdown = document.getElementById('project');
@@ -102,7 +103,7 @@ function openTodoModal(onConfirmCallback) {
     if (dialog.returnValue === 'confirm') {
       const taskData = Object.fromEntries(new FormData(form).entries());
       // Send the data back to the caller's callback function
-      onConfirmCallback(taskData);
+      createTaskCallback(taskData);
     }
   }, { once: true });
 }
