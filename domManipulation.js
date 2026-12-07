@@ -6,6 +6,8 @@ import {todoList, currentActiveTask, setCurrentActiveTask} from './index.js';
 
 import { currentProject } from './project.js';
 
+
+
 const container = document.getElementById('todoList');
 
 function displayTodoList() {

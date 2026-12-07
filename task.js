@@ -2,7 +2,7 @@ export {createTask as createTodo, doAddTask, doCompleteTask, doEditTask, doDdele
 import {projects} from './project.js';
 import {currentActiveTask, todoList } from './index.js';
 import {displayTodoList, closeExtendedTaskModal} from './domManipulation.js'
-
+import { setDefaultDate } from './date.js';
 
 
 const createTask  = ({title, description, dueDate, priority, completed=false, project='General', parentTask=null, subtasks = []}) => {
@@ -94,18 +94,19 @@ function createTaskModal(createTaskCallback) {
           dropdown.append(option);
         }
     });
+    form.reset();
+    setDefaultDate();
 
-  form.reset();
-  dialog.showModal();
+    dialog.showModal();
 
-  // Listen once for the modal closing
-  dialog.addEventListener('close', () => {
-    if (dialog.returnValue === 'confirm') {
-      const taskData = Object.fromEntries(new FormData(form).entries());
-      // Send the data back to the caller's callback function
-      createTaskCallback(taskData);
-    }
-  }, { once: true });
+    // Listen once for the modal closing
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue === 'confirm') {
+        const taskData = Object.fromEntries(new FormData(form).entries());
+        // Send the data back to the caller's callback function
+        createTaskCallback(taskData);
+      }
+    }, { once: true });
 }
 
 
