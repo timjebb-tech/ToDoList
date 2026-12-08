@@ -1,4 +1,4 @@
-export {createTask as createTodo, doAddTask, doCompleteTask, doEditTask, doDdeleteTask}
+export {createTask as createTodo, doAddTask, doToggleCompleteTask, doEditTask, doDdeleteTask}
 import {projects} from './project.js';
 import {currentActiveTask, todoList } from './index.js';
 import {displayTodoList, closeExtendedTaskModal} from './domManipulation.js'
@@ -18,9 +18,15 @@ const createTask  = ({title, description, dueDate, priority, completed=false, pr
 
 // Collection Behaviors
 const canManageItems = (contents) => ({
-  complete: () => {
+  toggleComplete: () => {
     console.log(`complete(): contents.completed = ${contents.completed}`);
-    contents.completed = true;
+    if (contents.completed) {
+      contents.completed = false;
+    }
+    else {
+      contents.completed = true;
+    }
+    
     console.log(`complete(): contents.completed = ${contents.completed}`);
   },
 
@@ -58,8 +64,15 @@ function doAddTask(parentTask=null) {
 
 
 
-function doCompleteTask() { 
-  currentActiveTask.complete();
+function doToggleCompleteTask() { 
+  let isConfirmed;
+  if (currentActiveTask.completed) {
+    isConfirmed = window.confirm(`Are you sure you want to uncomplete ${currentActiveTask.title}?`);
+  }
+  else {
+    isConfirmed = window.confirm(`Are you sure you want to complete ${currentActiveTask.title}?`);
+  }
+  currentActiveTask.toggleComplete();
   console.log(`current task ${currentActiveTask.title} is completed? ${currentActiveTask.completed}`);
   const items = todoList.getItems();
   for (const task of items) {

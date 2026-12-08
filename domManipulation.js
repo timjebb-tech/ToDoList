@@ -1,6 +1,6 @@
 export {displayTodoList, closeExtendedTaskModal}
 
-import {doAddTask, doCompleteTask, doEditTask, doDdeleteTask} from './task.js';
+import {doAddTask, doToggleCompleteTask as doToggleCompleteTask, doEditTask, doDdeleteTask} from './task.js';
 
 import {todoList, currentActiveTask, setCurrentActiveTask} from './index.js';
 
@@ -152,7 +152,7 @@ extendedModal.addEventListener('click', (e) => {
 
 const addSubtaskBtn = document.getElementById('modal-add-subtask-btn');
 
-const completeTaskBtn = document.getElementById('modal-complete-btn');
+const completeTaskBtn = document.getElementById('modal-toggle-complete-btn');
 
 const editTaskBtn = document.getElementById("modal-edit-btn");
 
@@ -162,7 +162,7 @@ const deleteTaskBtn = document.getElementById("modal-delete-task-btn");
 
 addSubtaskBtn.addEventListener('click', () => doAddTask(currentActiveTask));
 completeTaskBtn.addEventListener('click', () => { 
-  doCompleteTask(currentActiveTask);
+  doToggleCompleteTask(currentActiveTask);
   document.getElementById("modal-completed").textContent=currentActiveTask.completed ? "yes" : "no";
 });
 editTaskBtn.addEventListener('click', () => doEditTask(currentActiveTask));
