@@ -5,8 +5,8 @@ import {displayTodoList, closeExtendedTaskModal} from './domManipulation.js'
 import { setDefaultDate } from './date.js';
 
 
-const createTask  = ({title, description, dueDate, priority, completed=false, project='General', parentTask=null, subtasks = []}) => {
-  const contents = { title, description, dueDate, priority, completed, project, parentTask, subtasks };
+const createTask  = ({title, description, dueDate, priority, completed=false, project='General', parentTaskTitle=null, subtasks = []}) => {
+  const contents = { title, description, dueDate, priority, completed, project, parentTaskTitle, subtasks };
   console.log("createTodo(): contents =", contents);
   
   // Combine contents and behaviours into a single new object
@@ -33,7 +33,7 @@ const canManageItems = (contents) => ({
 });
 
 // 2. Your calling function passes a callback to receive the data
-function doAddTask(parentTask=null) {
+function doAddTask(parentTaskTitle=null) {
   
     createTaskModal((taskData) => {
     // This block runs after the user submits the modal
@@ -47,11 +47,14 @@ function doAddTask(parentTask=null) {
       dueDate: taskData['due-date'],
       priority: taskData.priority,
       project:taskData.project,
-      parentTask:parentTask
+      parentTaskTitle:parentTaskTitle
     });
 
-    if (parentTask) {
-      parentTask.subtasks.push(newTask);
+    console.log(`parentTaskTitle = ${parentTaskTitle}`);
+    if (parentTaskTitle) {
+      // get parent task from list
+      const  parentTask = todoList.get(parentTaskTitle);
+      parentTask.subtasks.push(newTask.title);
     }
 
     todoList.add(newTask);

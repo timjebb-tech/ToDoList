@@ -160,7 +160,7 @@ const deleteTaskBtn = document.getElementById("modal-delete-task-btn");
 
 
 
-addSubtaskBtn.addEventListener('click', () => doAddTask(currentActiveTask));
+addSubtaskBtn.addEventListener('click', () => doAddTask(currentActiveTask.title));
 completeTaskBtn.addEventListener('click', () => { 
   doToggleCompleteTask(currentActiveTask);
   document.getElementById("modal-completed").textContent=currentActiveTask.completed ? "yes" : "no";

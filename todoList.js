@@ -19,6 +19,9 @@ function createTodoList() {
 }
 
 function saveList(items) {
+  
+  console.log("conetnts of tofo list items is:");
+  console.table(items);
   let outstring = JSON.stringify(items);
   localStorage.setItem(TODO_LIST_STRING, outstring);
 }
@@ -39,6 +42,11 @@ const canManageItems = (state) => ({
     remove: (taskToDelete) => {
       state.items = state.items.filter(task => task.title !== taskToDelete.title);
       saveList(state.items);
+  },
+    get: (parentTaskName) => { 
+      console.table(state.items);
+      const parentTask = state.items.find(item => item.title === parentTaskName);
+      return parentTask;
   },
 
 });

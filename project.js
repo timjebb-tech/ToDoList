@@ -1,17 +1,32 @@
 import {displayTodoList} from './domManipulation.js'
-export {projects, addProjectToList, currentProject}
+export {loadProjects, projects, addProjectToList, currentProject}
 
 const PROJECTS_STRING = "projects";
 
 let projects = ["All", "General"];
 
-let currentProject = "General";
+let currentProject = "All";
 
-const addProjectBtn = document.getElementById('add-project');
+const projectList = document.getElementById("project-selector");
 
-let projectsString = localStorage.getItem(PROJECTS_STRING);
-if (projectsString) {
-    projects = JSON.parse(projectsString);
+
+
+function loadProjects() {
+    let projectsString = localStorage.getItem(PROJECTS_STRING);
+    if (projectsString) {
+        projects = JSON.parse(projectsString);
+    }
+    projects.forEach((project) => { 
+        console.log(`adding project ${project} to list`); 
+        addProjectToList(project, project)
+    });
+
+    // // 1. Update visual highlight
+    projectList.querySelectorAll(".project-item").forEach((item) => {
+        item.classList.remove("selected");
+    });
+    const selectedProject = document.getElementById("All");
+    selectedProject.classList.add("selected");
 }
 
 function saveList() {
@@ -49,13 +64,11 @@ function doAddProject() {
 }
 
 
-addProjectBtn.addEventListener('click', () => {
-    doAddProject();
-});
 
 
 
-const projectList = document.getElementById("project-selector");
+
+
 
 
 function addProjectToList(id, name) {
@@ -64,6 +77,7 @@ function addProjectToList(id, name) {
   btn.className = "project-item";
   btn.textContent = name;
   btn.dataset.value = id; // Equivalent to option.value
+  btn.id = id;
   
   projectList.appendChild(btn);
   saveList();
@@ -95,6 +109,5 @@ dropdown.addEventListener("change", function(event) {
 });
 
 
-projects.forEach((project) => {     
-        addProjectToList(project, project)
-    });
+
+
