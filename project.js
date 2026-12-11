@@ -1,11 +1,23 @@
 import {displayTodoList} from './domManipulation.js'
 export {projects, addProjectToList, currentProject}
 
+const PROJECTS_STRING = "projects";
+
 let projects = ["All", "General"];
 
 let currentProject = "General";
 
 const addProjectBtn = document.getElementById('add-project');
+
+let projectsString = localStorage.getItem(PROJECTS_STRING);
+if (projectsString) {
+    projects = JSON.parse(projectsString);
+}
+
+function saveList() {
+  let outstring = JSON.stringify(projects);
+  localStorage.setItem(PROJECTS_STRING, outstring);
+}
 
 function openProjectsModal(onConfirmCallback) {
     const dialog = document.getElementById('projectsDialog');
@@ -54,6 +66,7 @@ function addProjectToList(id, name) {
   btn.dataset.value = id; // Equivalent to option.value
   
   projectList.appendChild(btn);
+  saveList();
 }
 
 // Handles clicking any project (including newly added ones)
