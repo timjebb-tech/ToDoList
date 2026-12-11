@@ -87,6 +87,7 @@ function doDdeleteTask() {
 
   if (isConfirmed) {
     todoList.remove(currentActiveTask);
+    currentActiveTask = null;
     closeExtendedTaskModal();
     displayTodoList();
   }

@@ -1,5 +1,6 @@
 export {createTodoList}
 
+const TODO_LIST_STRING = "todolist";
 
 // Collection Factory
 function createTodoList() {
@@ -7,6 +8,8 @@ function createTodoList() {
   const state = {
     items: [] 
   };
+  let todoListString = localStorage.getItem(TODO_LIST_STRING);
+  state.items = JSON.parse(todoListString);
 
   // Compose the collection object
   return Object.assign(
@@ -15,12 +18,18 @@ function createTodoList() {
   );
 }
 
+function saveList(items) {
+  let outstring = JSON.stringify(items);
+  localStorage.setItem(TODO_LIST_STRING, outstring);
+}
+
 
 // Collection Behaviors
 const canManageItems = (state) => ({
   add: (todo) => {
     state.items.push(todo);
     console.log(`added ${todo.title} to the list`);
+    saveList(state.items);
   },
   getTaskNames: () => state.items.map(todo => todo.name),
   getItems() {
@@ -28,8 +37,10 @@ const canManageItems = (state) => ({
     return [...state.items];
   },
     remove: (taskToDelete) => {
-      state.items = state.items.filter(task => task.name !== taskToDelete.name);
+      state.items = state.items.filter(task => task.title !== taskToDelete.title);
+      saveList(state.items);
   },
+
 });
 
 
