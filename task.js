@@ -1,6 +1,6 @@
 export {createTask as createTodo, doAddTask, doToggleCompleteTask, doEditTask, doDdeleteTask}
 import {projects} from './project.js';
-import {currentActiveTask, todoList } from './index.js';
+import {currentActiveTask, todoList, setCurrentActiveTask } from './index.js';
 import {displayTodoList, closeExtendedTaskModal} from './domManipulation.js'
 import { setDefaultDate } from './date.js';
 
@@ -84,13 +84,14 @@ function doToggleCompleteTask() {
 }
 
 function doEditTask() { console.log("doEditTask() not yet implemented")}
+
 function doDdeleteTask() { 
   
   const isConfirmed = window.confirm(`Are you sure you want to delete ${currentActiveTask.title}?`);
 
   if (isConfirmed) {
     todoList.remove(currentActiveTask);
-    currentActiveTask = null;
+    setCurrentActiveTask(null);
     closeExtendedTaskModal();
     displayTodoList();
   }
