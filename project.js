@@ -1,5 +1,5 @@
 import {displayTodoList} from './domManipulation.js'
-export {loadProjects, projects, addProjectToList, currentProject}
+export {loadProjects, projects, addProjectToList, currentProject, doAddProject}
 
 const PROJECTS_STRING = "projects";
 

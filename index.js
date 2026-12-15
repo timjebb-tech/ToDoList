@@ -1,6 +1,6 @@
 import {doAddTask} from './task.js';
 import {createTodoList} from './todoList.js';
-import {loadProjects} from './project.js';
+import {loadProjects, doAddProject} from './project.js';
 import {displayTodoList} from './domManipulation.js'
 export {todoList}
 
