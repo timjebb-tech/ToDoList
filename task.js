@@ -166,12 +166,14 @@ function editTaskModal(editTaskCallback ) {
 }
 
 function populateEditForm(form, taskData) {
+  for (const element of form.elements) {
+    console.log(`A form element is ${element.name}`);
+  }
 
   for (const [key, value] of Object.entries(taskData)) {
     
     console.log(`key = ${key}, value = ${value}`);
-    const field = form.elements[key];
-    if (!field) continue; // Skip keys that don't match a form field
+  
     if (key == 'title') {
       form.elements[key].value = value;
     }
@@ -179,7 +181,8 @@ function populateEditForm(form, taskData) {
       form.elements[key].value = value;
     }
     else if (key == "dueDate") {
-      form.elements[key].value = value;
+      console.log(`setting form.elements['due-date'].value (${form.elements['due-date'].value}) to $(value})`);
+      form.elements['due-date'].value = value;
     }
     else if (key == "priority") {
       const select = form.elements["priority"];
